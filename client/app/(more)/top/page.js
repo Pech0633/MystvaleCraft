@@ -7,6 +7,9 @@ import { Trophy, Search, WalletCards } from "lucide-react";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
+/* จำนวนผู้เล่นสูงสุดที่แสดง (เปลี่ยนที่เดียว ข้อความหัวข้อเปลี่ยนตามอัตโนมัติ) */
+const MAX_USERS = 50;
+
 /* =========================================================
    AVATAR
 ========================================================= */
@@ -43,7 +46,7 @@ const Page = () => {
 
         const sorted = [...data]
           .sort((a, b) => Number(b.RP || 0) - Number(a.RP || 0))
-          .slice(0, 100);
+          .slice(0, MAX_USERS);
 
         setUsers(sorted);
       })
@@ -125,7 +128,7 @@ const Page = () => {
               </h1>
 
               <p className="text-[10px] sm:text-[11px] text-white/40">
-                อันดับสูงสุด 50 คน
+                อันดับสูงสุด {MAX_USERS} คน
               </p>
             </div>
 
